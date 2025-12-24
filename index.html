@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiolenta Andreievna - English Language Teacher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #fdf9f5;
+            color: #5a4d41;
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Updated navigation with menu */
+        nav {
+            padding: 20px 0;
+            background-color: rgba(253, 249, 245, 0.98);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #e8dfd5;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #a67c52;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .logo:hover {
+            color: #8a653d;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #a67c52;
+            transition: width 0.3s ease;
+        }
+        
+        .logo:hover::after {
+            width: 100%;
+        }
+        
+        /* Main menu */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-menu li {
+            position: relative;
+        }
+        
+        .nav-menu a {
+            color: #5a4d41;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        
+        .nav-menu a:hover {
+            color: #a67c52;
+            background-color: rgba(166, 124, 82, 0.1);
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: #a67c52;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after {
+            width: 80%;
+        }
+        
+        /* Burger menu */
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+            z-index: 1001;
+        }
+        
+        .burger-menu span {
+            width: 25px;
+            height: 2px;
+            background-color: #5a4d41;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        /* Mobile menu */
+        @media (max-width: 768px) {
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: rgba(253, 249, 245, 0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 25px;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                padding-top: 80px;
+                backdrop-filter: blur(10px);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu a {
+                font-size: 1.2rem;
+                padding: 12px 20px;
+                display: block;
+                width: 80%;
+                text-align: center;
+                border-radius: 8px;
+            }
+            
+            /* Burger icon animation */
+            .burger-menu.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            
+            .burger-menu.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .burger-menu.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            /* Background overlay when menu is open */
+            .menu-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            .menu-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+        
+        /* Hero section styles (unchanged) */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fdf9f5 0%, #f5eee6 100%);
+        }
+        
+        .text-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            order: 2;
+        }
+        
+        .text-content {
+            max-width: 500px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .image-side {
+            flex: 1;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            order: 1;
+        }
+        
+        .main-title {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #5a4d41;
+            line-height: 1.1;
+            font-weight: 700;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+        
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, #a67c52, #d4b896);
+            border-radius: 3px;
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            color: #a67c52;
+            margin-bottom: 25px;
+            font-weight: 500;
+            position: relative;
+            display: inline-block;
+            padding: 0 10px;
+            font-family: 'Source Sans Pro', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        
+        h2 {
+            font-size: 1.6rem;
+            color: #7a6d61;
+            margin-bottom: 25px;
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.3px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            color: #7a6d61;
+            line-height: 1.7;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, #a67c52, #d4b896);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(166, 124, 82, 0.3);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-family: 'Source Sans Pro', sans-serif;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #d4b896, #a67c52);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(166, 124, 82, 0.4);
+        }
+        
+        .cta-button:hover::before {
+            left: 0;
+        }
+        
+        /* Active button style */
+        .cta-button.active {
+            animation: pulse 0.5s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            transition: transform 0.5s ease;
+            filter: brightness(0.95);
+        }
+        
+        .image-side:hover .profile-image {
+            transform: scale(1.05);
+        }
+        
+        /* Decorative elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+            color: #a67c52;
+            font-size: 2rem;
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 15%;
+            left: 80%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 70%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            top: 40%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+        
+        .floating-element:nth-child(4) {
+            top: 80%;
+            left: 85%;
+            animation-delay: 1s;
+        }
+        
+        /* Achievements section */
+        .achievements-section {
+            padding: 100px 0;
+            background-color: #f0e6d9;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #5a4d41;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #a67c52, #d4b896);
+            border-radius: 3px;
+        }
+        
+        .achievements-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .achievement-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .achievement-icon {
+            font-size: 3rem;
+            color: #a67c52;
+            margin-bottom: 20px;
+            height: 80px;
+            width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(166, 124, 82, 0.1);
+            border-radius: 50%;
+        }
+        
+        .achievement-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #5a4d41;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .achievement-description {
+            font-size: 1rem;
+            color: #7a6d61;
+            line-height: 1.6;
+        }
+        
+        /* Technologies section */
+        .technologies-section {
+            padding: 100px 0;
+            background-color: #fdf9f5;
+            position: relative;
+        }
+        
+        .technologies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .technology-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .technology-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .technology-icon {
+            font-size: 2.8rem;
+            color: #a67c52;
+            margin-bottom: 20px;
+            height: 80px;
+            width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(166, 124, 82, 0.1);
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .technology-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #5a4d41;
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+        }
+        
+        .technology-description {
+            font-size: 1rem;
+            color: #7a6d61;
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        /* Contact section with hearts background */
+        .contact-section {
+            padding: 100px 0;
+            background-color: #f0e6d9;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Hearts background */
+        .hearts-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            opacity: 0.08;
+            color: #a67c52;
+            font-size: 1.5rem;
+            animation: floatHearts 15s linear infinite;
+        }
+        
+        /* Create multiple hearts at different positions */
+        .heart:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; font-size: 2rem; color: #a67c52; }
+        .heart:nth-child(2) { top: 20%; left: 15%; animation-delay: 2s; font-size: 1.8rem; color: #d4b896; }
+        .heart:nth-child(3) { top: 30%; left: 85%; animation-delay: 4s; font-size: 2.2rem; color: #b8946c; }
+        .heart:nth-child(4) { top: 40%; left: 25%; animation-delay: 6s; font-size: 1.6rem; color: #8a653d; }
+        .heart:nth-child(5) { top: 50%; left: 75%; animation-delay: 8s; font-size: 2rem; color: #a67c52; }
+        .heart:nth-child(6) { top: 60%; left: 10%; animation-delay: 10s; font-size: 1.9rem; color: #d4b896; }
+        .heart:nth-child(7) { top: 70%; left: 65%; animation-delay: 12s; font-size: 2.1rem; color: #b8946c; }
+        .heart:nth-child(8) { top: 80%; left: 90%; animation-delay: 14s; font-size: 1.7rem; color: #8a653d; }
+        .heart:nth-child(9) { top: 15%; left: 70%; animation-delay: 1s; font-size: 2.3rem; color: #a67c52; }
+        .heart:nth-child(10) { top: 85%; left: 20%; animation-delay: 3s; font-size: 1.8rem; color: #d4b896; }
+        .heart:nth-child(11) { top: 25%; left: 45%; animation-delay: 5s; font-size: 2rem; color: #b8946c; }
+        .heart:nth-child(12) { top: 55%; left: 55%; animation-delay: 7s; font-size: 2.2rem; color: #8a653d; }
+        
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Contact form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(5px);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #5a4d41;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e8dfd5;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #a67c52;
+            box-shadow: 0 0 0 2px rgba(166, 124, 82, 0.2);
+        }
+        
+        .submit-button {
+            background: linear-gradient(to right, #a67c52, #d4b896);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(166, 124, 82, 0.4);
+        }
+        
+        .submit-button.active {
+            animation: pulse 0.5s;
+        }
+        
+        /* === ДОБАВЛЕННЫЕ СТИЛИ ДЛЯ СЕРДЕЧЕК === */
+        .heart-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid #e8dfd5;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.7);
+            position: relative;
+        }
+        
+        .heart-checkbox:hover {
+            background-color: rgba(166, 124, 82, 0.1);
+            border-color: #a67c52;
+            transform: translateY(-2px);
+        }
+        
+        .heart-input {
+            display: none; /* Hide the default checkbox */
+        }
+        
+        .heart-checkbox-icon {
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .heart-checkbox-text {
+            font-size: 0.95rem;
+            color: #5a4d41;
+            flex-grow: 1;
+        }
+        
+        /* Heart grid layout */
+        .heart-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .heart-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .heart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* === КОНЕЦ ДОБАВЛЕННЫХ СТИЛЕЙ === */
+        
+        /* === НОВЫЕ СТИЛИ ДЛЯ ОТОБРАЖЕНИЯ КОММЕНТАРИЕВ === */
+        .feedback-display-container {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid #e8dfd5;
+        }
+        
+        .comments-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .comment-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #f0e6d9;
+        }
+        
+        .comment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0e6d9;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: #5a4d41;
+            font-size: 1.1rem;
+        }
+        
+        .comment-rating {
+            color: #ffc107;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+        
+        .comment-date {
+            font-size: 0.85rem;
+            color: #a67c52;
+        }
+        
+        .comment-body {
+            color: #5a4d41;
+            line-height: 1.6;
+        }
+        
+        .comment-body p {
+            margin-bottom: 10px;
+        }
+        
+        .comment-liked, .comment-recommend {
+            font-size: 0.9rem;
+            color: #7a6d61;
+            background-color: rgba(166, 124, 82, 0.05);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        
+        .comment-liked strong, .comment-recommend strong {
+            color: #a67c52;
+        }
+        
+        .empty-feedback {
+            text-align: center;
+            padding: 40px;
+            color: #7a6d61;
+            font-style: italic;
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 768px) {
+            .comments-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* === КОНЕЦ НОВЫХ СТИЛЕЙ === */
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Active menu link highlight */
+        .nav-menu a.active {
+            color: #a67c52;
+            background-color: rgba(166, 124, 82, 0.1);
+        }
+        
+        .nav-menu a.active::after {
+            width: 80%;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .technologies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-section {
+                flex-direction: column;
+            }
+            
+            .text-side {
+                padding: 60px 20px;
+                order: 2;
+            }
+            
+            .image-side {
+                height: 50vh;
+                order: 1;
+            }
+            
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .achievement-card {
+                max-width: 100%;
+            }
+            
+            .technologies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.3rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .technologies-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 1.2rem;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .text-side {
+                padding: 40px 15px;
+            }
+            
+            .floating-elements {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .achievements-section {
+                padding: 70px 0;
+            }
+            
+            .technologies-section {
+                padding: 70px 0;
+            }
+            
+            .contact-section {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Updated navigation with menu -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#home" class="logo">English with Fiola</a>
+            
+            <button class="burger-menu" id="burgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#technologies">Technologies</a></li>
+                <li><a href="#contact">Book a Lesson</a></li>
+                <li><a href="#feedback">Leave Feedback</a></li>
+            </ul>
+            
+            <div class="menu-overlay" id="menuOverlay"></div>
+        </div>
+    </nav>
+
+    <!-- Hero section -->
+    <section class="hero-section" id="home">
+        <div class="floating-elements">
+            <div class="floating-element">📚</div>
+            <div class="floating-element">🌍</div>
+            <div class="floating-element">✏️</div>
+            <div class="floating-element">🎓</div>
+        </div>
+        
+        <!-- Image on the left -->
+        <div class="image-side">
+            <img src="я.JPEG" alt="Professional English Teacher" class="profile-image">
+        </div>
+        
+        <!-- Text on the right -->
+        <div class="text-side">
+            <div class="text-content">
+                <h1 class="main-title" style="font-size: 2.8rem;">Your English Teacher</h1>
+                <p class="tagline" style="font-style: italic;">English is your ticket to endless possibilities – from advancing your career to connecting freely with people worldwide. I'll help you learn not just grammar rules, but a living language you'll enjoy using every day.</p>
+                <p class="description">
+                    Don't think too long - just give it a try!
+                </p>
+                <button class="cta-button" id="bookLessonBtn">Book a Lesson</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements section -->
+    <section class="achievements-section" id="achievements">
+        <div class="container">
+            <h2 class="section-title">My Achievements</h2>
+            <div class="achievements-container">
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="achievement-title">Education</h3>
+                    <p class="achievement-description">Continuous development & multiple specialized courses in modern teaching methodologies.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="achievement-title">Years of Experience</h3>
+                    <p class="achievement-description">Years of successful English teaching to students of different ages and proficiency levels. Different people - different goals - all achieved.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="achievement-title">International Experience</h3>
+                    <p class="achievement-description">Worked with native speakers, gaining deep understanding of culture and language nuances. Regularly participate in international conferences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies section -->
+    <section class="technologies-section" id="technologies">
+        <div class="container">
+            <h2 class="section-title">Technologies I'm Proficient In</h2>
+            <p class="description" style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+                In my approach to teaching English, I employ a range of technologies and techniques to make learning both enjoyable and productive. Below are the key tools I utilize in my practice.
+            </p>
+            
+            <div class="technologies-grid">
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 class="technology-title">Interactive Platforms</h3>
+                    <p class="technology-description">
+                        I use modern educational platforms for interactive lessons where students can practice all aspects of the language: listening, speaking, reading, and writing.
+                    </p>
+                </div>
+                
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="technology-title">Audio & Video Materials</h3>
+                    <p class="technology-description">
+                        My lessons include podcasts, videos featuring native speakers, films, and series to create language immersion and help students comprehend authentic speech.
+                    </p>
+                </div>
+                
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="technology-title">Mobile Apps</h3>
+                    <p class="technology-description">
+                        I recommend the best language apps for daily practice, vocabulary memorization, and grammar study between lessons.
+                    </p>
+                </div>
+                
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="technology-title">Gamification of Learning</h3>
+                    <p class="technology-description">
+                        I incorporate gamification elements such as quizzes and language games into my lessons to increase motivation and enhance the effectiveness of memorization.
+                    </p>
+                </div>
+                
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="technology-title">Online Speaking Clubs</h3>
+                    <p class="technology-description">
+                        I host online group sessions for conversational English practice, allowing students to break down the language barrier in a comfortable and supportive environment.
+                    </p>
+                </div>
+                
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="technology-title">Progress Analysis Tools</h3>
+                    <p class="technology-description">
+                        I utilize progress tracking tools to give students a clear visual of their accomplishments and tailor the curriculum to meet their personal learning needs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section with hearts background -->
+    <section class="contact-section" id="contact">
+        <!-- Hearts background -->
+        <div class="hearts-background">
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+            <div class="heart">❤️</div>
+        </div>
+        
+        <div class="container">
+            <h2 class="section-title">Book Your Lesson</h2>
+            <p class="description" style="text-align: center; max-width: 600px; margin: 0 auto 40px;">
+                Leave your contact details and I will get back to you within 24 hours to discuss details and select the most suitable learning format for you.
+            </p>
+            
+            <div class="contact-form">
+                <!-- Форма бронирования -->
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell me about your English learning goals..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-button" id="submitFormBtn">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- === ДОБАВЛЕННАЯ СЕКЦИЯ ОБРАТНОЙ СВЯЗИ === -->
+    <section class="achievements-section" id="feedback">
+        <div class="container">
+            <h2 class="section-title">Student Feedback</h2>
+            <p class="description" style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
+                Your feedback helps me improve. Please share your experience or leave a testimonial for future students!
+            </p>
+            
+            <div class="contact-form" style="max-width: 800px;">
+                <!-- Форма обратной связи -->
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label for="feedback_name">Your Name *</label>
+                        <input type="text" id="feedback_name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="feedback_email">Email Address</label>
+                        <input type="email" id="feedback_email" name="email" placeholder="Enter your email (optional)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rating">Rating *</label>
+                        <select id="rating" name="rating" required style="width: 100%; padding: 12px 15px; border: 1px solid #e8dfd5; border-radius: 8px; font-size: 1rem; font-family: 'Inter', sans-serif;">
+                            <option value="">Select rating</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="testimonial">Your Testimonial *</label>
+                        <textarea id="testimonial" name="testimonial" rows="5" placeholder="Share your experience with the lessons..." required></textarea>
+                    </div>
+                    
+                    <!-- СЕРДЕЧКИ -->
+                    <div class="form-group">
+                        <label>What did you like most? (Select all that apply)</label>
+                        <div class="heart-grid">
+                            <label class="heart-checkbox">
+                                <input type="checkbox" name="liked_aspects[]" value="Teaching style" class="heart-input">
+                                <span class="heart-checkbox-icon">🤍</span>
+                                <span class="heart-checkbox-text">Teaching style</span>
+                            </label>
+                            
+                            <label class="heart-checkbox">
+                                <input type="checkbox" name="liked_aspects[]" value="Materials" class="heart-input">
+                                <span class="heart-checkbox-icon">🤍</span>
+                                <span class="heart-checkbox-text">Learning materials</span>
+                            </label>
+                            
+                            <label class="heart-checkbox">
+                                <input type="checkbox" name="liked_aspects[]" value="Flexibility" class="heart-input">
+                                <span class="heart-checkbox-icon">🤍</span>
+                                <span class="heart-checkbox-text">Schedule flexibility</span>
+                            </label>
+                            
+                            <label class="heart-checkbox">
+                                <input type="checkbox" name="liked_aspects[]" value="Progress" class="heart-input">
+                                <span class="heart-checkbox-icon">🤍</span>
+                                <span class="heart-checkbox-text">Visible progress</span>
+                            </label>
+                            
+                            <label class="heart-checkbox">
+                                <input type="checkbox" name="liked_aspects[]" value="Communication" class="heart-input">
+                                <span class="heart-checkbox-icon">🤍</span>
+                                <span class="heart-checkbox-text">Communication</span>
+                            </label>
+                            
+                            <label class="heart-checkbox">
+                                <input type="checkbox" name="liked_aspects[]" value="Technology" class="heart-input">
+                                <span class="heart-checkbox-icon">🤍</span>
+                                <span class="heart-checkbox-text">Technology use</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recommend">Would you recommend to others? *</label>
+                        <select id="recommend" name="recommend" required style="width: 100%; padding: 12px 15px; border: 1px solid #e8dfd5; border-radius: 8px; font-size: 1rem; font-family: 'Inter', sans-serif;">
+                            <option value="">Select an option</option>
+                            <option value="Definitely">Definitely yes</option>
+                            <option value="Probably">Probably yes</option>
+                            <option value="Maybe">Maybe</option>
+                            <option value="Probably not">Probably not</option>
+                            <option value="Definitely not">Definitely not</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-button" id="submitFeedbackBtn">Submit Feedback</button>
+                </form>
+                
+                <!-- Контейнер для отображения отправленных отзывов -->
+                <div class="feedback-display-container">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: #5a4d41; font-family: 'Playfair Display', serif;">What Students Say</h3>
+                    <div id="commentsDisplay" class="comments-list">
+                        <!-- Отправленные комментарии будут появляться здесь динамически -->
+                        <div class="empty-feedback">
+                            <p>No feedback yet. Be the first to share your experience!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // === ВАШ ИСХОДНЫЙ JavaScript С ДОБАВЛЕНИЯМИ ===
+        const burgerMenu = document.getElementById('burgerMenu');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        const bookLessonBtn = document.getElementById('bookLessonBtn');
+        
+        // ========== 1. EVENT HANDLERS FOR INTERACTIVE ELEMENTS ==========
+        
+        // Mobile menu
+        burgerMenu.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+        });
+        
+        menuOverlay.addEventListener('click', function() {
+            this.classList.remove('active');
+            burgerMenu.classList.remove('active');
+            navMenu.classList.remove('active');
+        });
+        
+        // Close menu when clicking links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                burgerMenu.classList.remove('active');
+                navMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                
+                // Update active link
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Handler for "Book a Lesson" button
+        bookLessonBtn.addEventListener('click', function() {
+            // Button press animation
+            this.classList.add('active');
+            setTimeout(() => {
+                this.classList.remove('active');
+            }, 500);
+            
+            // Scroll to contact form
+            document.getElementById('contact').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+            
+            // Focus on name field
+            setTimeout(() => {
+                document.getElementById('name').focus();
+            }, 800);
+        });
+        
+        // ========== 2. ФОРМЫ ==========
+        
+        // Форма бронирования
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitFormBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Button loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            // Simple validation
+            if (!name || !email) {
+                alert('Please fill in the required fields: Name and Email');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                return;
+            }
+            
+            // Simulate form submission (для демо)
+            setTimeout(() => {
+                // Successful submission
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent Successfully!';
+                submitBtn.style.background = 'linear-gradient(to right, #4CAF50, #45a049)';
+                
+                // Reset form after 2 seconds
+                setTimeout(() => {
+                    this.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = 'linear-gradient(to right, #a67c52, #d4b896)';
+                    
+                    // Show success message
+                    alert('Thank you! Your lesson booking request has been sent. I will contact you within 24 hours.');
+                }, 2000);
+            }, 1500);
+        });
+
+        // Форма обратной связи
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitFeedbackBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            // Button loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending Feedback...';
+            submitBtn.disabled = true;
+            
+            // Validate
+            const name = document.getElementById('feedback_name').value.trim();
+            const rating = document.getElementById('rating').value;
+            const testimonial = document.getElementById('testimonial').value.trim();
+            
+            if (!name || !rating || !testimonial) {
+                alert('Please fill in the required fields: Name, Rating and Testimonial');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                return;
+            }
+            
+            // Create feedback object
+            const feedback = {
+                id: Date.now(), // Unique ID for each feedback
+                name: name,
+                email: document.getElementById('feedback_email').value,
+                rating: parseInt(rating),
+                testimonial: testimonial,
+                liked_aspects: Array.from(document.querySelectorAll('.heart-input:checked')).map(cb => cb.value),
+                recommend: document.getElementById('recommend').value,
+                date: new Date().toLocaleString('en-GB', { 
+                    day: '2-digit', 
+                    month: 'short', 
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            // Save to localStorage
+            let feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+            feedbacks.unshift(feedback); // Add new comment at the beginning
+            localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+            
+            // Simulate sending
+            setTimeout(() => {
+                // Success
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Thank You!';
+                submitBtn.style.background = 'linear-gradient(to right, #4CAF50, #45a049)';
+                
+                // Add the new comment to the page display immediately
+                displaySingleComment(feedback);
+                
+                // Reset form after 2 seconds
+                setTimeout(() => {
+                    this.reset();
+                    
+                    // Reset heart checkboxes
+                    document.querySelectorAll('.heart-checkbox-icon').forEach(icon => {
+                        icon.textContent = "🤍";
+                        icon.style.color = "";
+                    });
+                    document.querySelectorAll('.heart-checkbox').forEach(box => {
+                        box.style.backgroundColor = "rgba(255, 255, 255, 0.7)";
+                        box.style.borderColor = "#e8dfd5";
+                    });
+                    
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = 'linear-gradient(to right, #a67c52, #d4b896)';
+                    
+                    // Show success message
+                    alert('Thank you for your valuable feedback! It helps me improve my teaching.');
+                    console.log('📝 Saved feedback:', feedback);
+                    console.log('📊 Total feedbacks:', feedbacks.length);
+                }, 2000);
+            }, 1500);
+        });
+        
+        // ========== 3. СЕРДЕЧКИ ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const heartCheckboxes = document.querySelectorAll('.heart-checkbox');
+            
+            heartCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('click', function() {
+                    const input = this.querySelector('.heart-input');
+                    const heartIcon = this.querySelector('.heart-checkbox-icon');
+                    
+                    // Toggle the checkbox state
+                    input.checked = !input.checked;
+                    
+                    // Update heart icon
+                    if (input.checked) {
+                        heartIcon.textContent = "❤️";
+                        heartIcon.style.color = "#e74c3c";
+                        this.style.backgroundColor = "rgba(231, 76, 60, 0.1)";
+                        this.style.borderColor = "#e74c3c";
+                    } else {
+                        heartIcon.textContent = "🤍";
+                        heartIcon.style.color = "";
+                        this.style.backgroundColor = "rgba(255, 255, 255, 0.7)";
+                        this.style.borderColor = "#e8dfd5";
+                    }
+                });
+            });
+            
+            // Load existing comments when page loads
+            loadAllComments();
+        });
+        
+        // ========== 4. ФУНКЦИИ ДЛЯ ОТОБРАЖЕНИЯ ОТЗЫВОВ ==========
+        
+        // Function to display a single comment
+        function displaySingleComment(feedback) {
+            const commentsContainer = document.getElementById('commentsDisplay');
+            
+            // Remove the "no feedback" placeholder if it exists
+            const placeholder = commentsContainer.querySelector('.empty-feedback');
+            if (placeholder) {
+                placeholder.remove();
+            }
+            
+            // Create stars based on rating
+            const stars = '⭐'.repeat(feedback.rating) + '☆'.repeat(5 - feedback.rating);
+            
+            // Create liked aspects string
+            const likedAspects = feedback.liked_aspects && feedback.liked_aspects.length > 0 
+                ? `<p class="comment-liked"><strong>Liked:</strong> ${feedback.liked_aspects.join(', ')}</p>`
+                : '';
+            
+            // Create the comment HTML element
+            const commentElement = document.createElement('div');
+            commentElement.className = 'comment-card';
+            commentElement.innerHTML = `
+                <div class="comment-header">
+                    <div class="comment-author">${feedback.name}</div>
+                    <div class="comment-rating">${stars}</div>
+                    <div class="comment-date">${feedback.date}</div>
+                </div>
+                <div class="comment-body">
+                    <p>${feedback.testimonial}</p>
+                    ${likedAspects}
+                    <p class="comment-recommend"><strong>Would recommend:</strong> ${feedback.recommend}</p>
+                </div>
+            `;
+            
+            // Add the new comment at the top
+            commentsContainer.insertBefore(commentElement, commentsContainer.firstChild);
+        }
+        
+        // Function to load all saved comments when page loads
+        function loadAllComments() {
+            const feedbacks = JSON.parse(localStorage.getItem('feedbacks') || '[]');
+            const commentsContainer = document.getElementById('commentsDisplay');
+            
+            // Clear placeholder if there are comments
+            if (feedbacks.length > 0) {
+                const placeholder = commentsContainer.querySelector('.empty-feedback');
+                if (placeholder) {
+                    placeholder.remove();
+                }
+                
+                // Display all comments
+                feedbacks.forEach(feedback => {
+                    displaySingleComment(feedback);
+                });
+                
+                console.log(`📊 Loaded ${feedbacks.length} feedback(s) from storage`);
+            }
+        }
+        
+        // ========== 5. GETFORM ИНТЕГРАЦИЯ (ОПЦИОНАЛЬНО) ==========
+        /*
+        // Если хотите использовать Getform, раскомментируйте этот блок:
+        // 1. Зарегистрируйтесь на getform.io
+        // 2. Получите URL для форм
+        // 3. Замените URL ниже
+        
+        const GETFORM_URL = {
+            booking: "https://getform.io/f/ваш-эндпоинт-бронирования",
+            feedback: "https://getform.io/f/ваш-эндпоинт-отзывов"
+        };
+        
+        // Для формы бронирования
+        document.getElementById('bookingForm').action = GETFORM_URL.booking;
+        document.getElementById('bookingForm').method = "POST";
+        
+        // Для формы отзывов
+        document.getElementById('feedbackForm').action = GETFORM_URL.feedback;
+        document.getElementById('feedbackForm').method = "POST";
+        */
+        
+        console.log('✅ Ваш сайт загружен!');
+        console.log('📝 Формы сохраняют отзывы в localStorage браузера и отображают их на странице');
+        console.log('🔗 Для реального сбора данных используйте:');
+        console.log('1. Google Forms (самый простой)');
+        console.log('2. Formspree.io (бесплатно)');
+        console.log('3. Getform.io (бесплатно 50 запросов)');
+    </script>
+</body>
+</html>
